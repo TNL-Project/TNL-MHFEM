@@ -1,4 +1,11 @@
 default:
+  interruptible: true
+  id_tokens:
+    # generate auth token for Jacamar CI executor on GPX cluster
+    JACAMAR_ID_TOKEN:
+      aud: https://gitlab.com
+  tags:
+    - slurm
   image: "registry.gitlab.com/tnl-project/container-images/archlinux-tnl-cuda:latest"
   before_script:
     # make sure that $PATH and other essential variables are set correctly
@@ -13,10 +20,8 @@ default:
             CUDA_ARCH=native;
       fi
 
-# automatically initialize git submodules
-# https://docs.gitlab.com/ee/ci/git_submodules.html
 variables:
-  GIT_SUBMODULE_STRATEGY: recursive
+  SCHEDULER_PARAMETERS: "--gres=gpu:1"
 
 stages:
   - build
